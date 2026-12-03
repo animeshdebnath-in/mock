@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSC CGL Blitz Mock 9 – Quantitative Aptitude</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#f2f5f8;color:#222;font-size:15px}
+button{font-family:inherit;cursor:pointer}
+.hidden{display:none!important}
+sub,sup{font-size:.75em}
+/* ---------- intro ---------- */
+#intro{max-width:820px;margin:30px auto;background:#fff;border:1px solid #cfd8e0;border-radius:6px;overflow:hidden}
+#intro header{background:#0f96c7;color:#fff;padding:18px 24px}
+#intro header h1{font-size:20px}
+#intro header p{font-size:13px;opacity:.9;margin-top:4px}
+#intro .body{padding:22px 24px;line-height:1.6}
+#intro ul{margin:10px 0 14px 22px}
+#intro .meta{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+#intro .meta div{background:#eaf6fb;border:1px solid #bfe3f2;border-radius:4px;padding:8px 14px;font-size:13px}
+#intro input{padding:9px 12px;border:1px solid #aab;border-radius:4px;width:260px;font-size:15px}
+.legend-row{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0;font-size:13px;align-items:center}
+.btn{border:0;border-radius:3px;padding:10px 22px;font-size:14px;font-weight:bold}
+.btn-primary{background:#0f96c7;color:#fff}
+.btn-green{background:#2eaa5a;color:#fff}
+.btn-purple{background:#7b4cb8;color:#fff}
+.btn-light{background:#e3ecf2;color:#234;border:1px solid #b9c8d3}
+.btn-blue{background:#1d5fa8;color:#fff}
+/* ---------- palette shapes ---------- */
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 8px;justify-items:center}
+.pb{width:40px;height:34px;border:0;font-size:14px;font-weight:bold;color:#fff;position:relative}
+.nv{background:#dfe3e6;color:#333;border:1px solid #b8bec3;border-radius:4px}
+.na{background:#e0463a;border-radius:4px 4px 16px 16px}
+.an{background:#2eaa5a;border-radius:16px 16px 4px 4px}
+.mr{background:#7b4cb8;border-radius:50%;width:36px;height:36px}
+.ar{background:#7b4cb8;border-radius:50%;width:36px;height:36px}
+.ar::after{content:"";position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#2eaa5a;border:2px solid #fff}
+.cur{outline:3px solid #f5a623;outline-offset:1px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.lg .pb{width:28px;height:26px;font-size:12px;pointer-events:none}
+.lg .mr,.lg .ar{width:27px;height:27px}
+/* ---------- test screen ---------- */
+#test{display:flex;flex-direction:column;min-height:100vh}
+.topbar{background:#0f96c7;color:#fff;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.topbar h2{font-size:16px}
+.topbar .sub{font-size:12px;opacity:.9}
+.timer{background:#fff;color:#c0392b;font-weight:bold;padding:6px 14px;border-radius:4px;font-size:17px;font-variant-numeric:tabular-nums}
+.sectionbar{background:#fff;border-bottom:1px solid #d5dde3;padding:8px 18px;font-size:13px;display:flex;gap:10px;align-items:center}
+.sectionbar span{background:#1d6a8a;color:#fff;padding:7px 38px;border-radius:3px;font-weight:bold}
+.layout{display:flex;flex:1;align-items:stretch}
+.main{flex:1;min-width:0;background:#fff;display:flex;flex-direction:column}
+.qhead{padding:12px 20px;border-bottom:1px solid #e1e6ea;display:flex;justify-content:space-between;font-size:13px;flex-wrap:wrap;gap:6px}
+.qhead b{font-size:15px}
+.qbody{padding:20px 24px;flex:1;overflow:auto}
+.qtext{font-size:16px;line-height:1.6;margin-bottom:18px}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;margin:6px 0;border:1px solid transparent;border-radius:5px;cursor:pointer;font-size:15.5px;line-height:1.45}
+.opt:hover{background:#f3f9fc}
+.opt input{margin-top:4px;transform:scale(1.2)}
+.qfoot{border-top:1px solid #dfe4e8;background:#f6f8fa;padding:12px 20px;display:flex;gap:10px;flex-wrap:wrap}
+.qfoot .sp{flex:1}
+.side{width:310px;background:#dcebf4;border-left:1px solid #c3d6e2;display:flex;flex-direction:column}
+.side .prof{background:#fff;padding:12px;display:flex;gap:10px;align-items:center;border-bottom:1px solid #cdd}
+.avatar{width:42px;height:42px;border-radius:50%;background:#0f96c7;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px}
+.side .legend{padding:10px 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;border-bottom:1px solid #c3d6e2}
+.side .sec{background:#a9cfe3;padding:7px 12px;font-weight:bold;font-size:13px}
+.side .palwrap{padding:14px 10px;overflow:auto;flex:1}
+.side .submitbox{padding:10px;background:#cfe2ee}
+table.dt{border-collapse:collapse;margin:10px 0;font-size:14px}
+table.dt th,table.dt td{border:1px solid #9aa;padding:5px 10px;text-align:center}
+table.dt th{background:#e6f0f6}
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:14px}
+.mbox{background:#fff;border-radius:6px;max-width:680px;width:100%;max-height:90vh;overflow:auto;padding:22px}
+.mbox h3{margin-bottom:12px;color:#0f6f93}
+.mbox table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:14px}
+.mbox th,.mbox td{border:1px solid #cfd8e0;padding:7px 10px;text-align:center}
+.mbox th{background:#eaf4f9}
+.mbox td:first-child,.mbox th:first-child{text-align:left}
+/* ---------- result (Testbook-style) ---------- */
+#result .topbar{background:#0f96c7}
+#result .topbar .back{font-size:24px;margin-right:10px}
+#result .topbar .ttl{display:flex;align-items:center}
+#result .an-btn{background:#0b83ae;padding:14px 22px;font-weight:bold;font-size:14px;border-radius:3px}
+.rqhead{padding:14px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;border-bottom:1px solid #e3e8ec}
+.rqhead b{font-size:15px}
+.badge{padding:3px 10px;border-radius:12px;font-size:12px;font-weight:bold;color:#fff}
+.b-ok{background:#2eaa5a}.b-bad{background:#c0392b}.b-skip{background:#777}
+.mk{background:#777;color:#fff;border-radius:10px;padding:2px 8px;font-size:12px;font-weight:bold}
+.ropt{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:6px 0;border-radius:5px;border:1px solid transparent;font-size:15.5px}
+.ropt .rd{width:16px;height:16px;border:2px solid #777;border-radius:50%;flex:none;position:relative}
+.ropt.you .rd::after{content:"";position:absolute;inset:2px;background:#555;border-radius:50%}
+.ropt.right{background:#e6f6ec;border-color:#2eaa5a}
+.ropt.right .rd{border-color:#2eaa5a}
+.ropt.right .rd::after{content:"";position:absolute;inset:2px;background:#2eaa5a;border-radius:50%}
+.ropt.wrong{background:#fdeaea;border-color:#c0392b}
+.ropt.wrong .rd{border-color:#c0392b}
+.ropt.wrong .rd::after{content:"";position:absolute;inset:2px;background:#c0392b;border-radius:50%}
+.tag{margin-left:auto;font-size:12px;font-weight:bold}
+.tag.g{color:#1f8a46}.tag.r{color:#c0392b}
+.reattempt{background:#fdf1e0;border:1px solid #f1dcb9;border-radius:4px;padding:16px 18px;margin:18px 0;max-width:460px}
+.reattempt b{font-size:16px;font-weight:normal;color:#444}
+.reattempt p{font-style:italic;font-size:13px;color:#666;margin-top:4px}
+.vsbtn{background:#fff;border:1px solid #0f96c7;color:#0f96c7;padding:8px 16px;border-radius:3px;font-size:13px}
+.vsrow{display:flex;gap:12px;align-items:center;margin:14px 0;font-size:13px;color:#555;flex-wrap:wrap}
+.solbox{border:1px solid #cfe3ee;background:#f7fbfd;border-radius:5px;padding:16px 18px;margin:8px 0 20px;line-height:1.75;font-size:15px}
+.solbox h4{color:#0f6f93;margin-bottom:6px}
+.solbox .ans{margin-top:10px;font-weight:bold;color:#1f8a46}
+.pie{width:170px;height:170px;border-radius:50%;margin:10px 0}
+.pielegend{font-size:13px;line-height:1.7}
+.pielegend i{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:2px}
+#result .side .cnt{display:flex;gap:10px;flex-wrap:wrap;padding:10px 12px;font-size:12px;border-bottom:1px solid #c3d6e2;background:#d8eaf4}
+.cnt span{display:inline-flex;align-items:center;gap:5px}
+.cnt em{font-style:normal;color:#fff;padding:1px 6px;border:1px solid #333;font-size:11px}
+.rp{width:40px;height:34px;border:0;font-size:14px;font-weight:bold;position:relative}
+.rp.ok{background:#2eaa5a;color:#fff;border-radius:18px 18px 3px 3px}
+.rp.bad{background:#c0392b;color:#fff;border-radius:18px 18px 3px 3px}
+.rp.skip{background:#fff;color:#222;border:1px solid #333;border-radius:2px}
+.rp.cursel{outline:2px solid #0f6f93;outline-offset:2px}
+@media(max-width:820px){.layout{flex-direction:column}.side{width:100%;border-left:0;border-top:1px solid #c3d6e2}.qbody{padding:14px}}
+</style>
+<script src="tracker.js"></script>
+</head>
+<body>
+
+<!-- =============== INTRO =============== -->
+<div id="intro">
+  <header>
+    <h1>SSC CGL Blitz Mock 9</h1>
+    <p>Quantitative Aptitude • 30 Questions • Based on Parmar SSC CGL Tier 2 Mock 9</p>
+  </header>
+  <div class="body">
+    <div class="meta">
+      <div><b>Questions:</b> 30</div>
+      <div><b>Total Marks:</b> 60</div>
+      <div><b>Duration:</b> 30 minutes</div>
+      <div><b>Marking:</b> +2 correct, −0.5 wrong</div>
+    </div>
+    <h3>Instructions</h3>
+    <ul>
+      <li>The countdown timer at the top-right shows the remaining time. The test auto-submits when it reaches zero.</li>
+      <li>Click a question number in the palette to jump to it.</li>
+      <li><b>Save &amp; Next</b> saves your answer and moves ahead. <b>Mark for Review &amp; Next</b> flags the question (an answered, marked question is still evaluated).</li>
+      <li><b>Clear Response</b> removes your selected option.</li>
+    </ul>
+    <div class="legend-row">
+      <span class="lg"><span class="pb nv">1</span> Not Visited</span>
+      <span class="lg"><span class="pb na">2</span> Not Answered</span>
+      <span class="lg"><span class="pb an">3</span> Answered</span>
+      <span class="lg"><span class="pb mr">4</span> Marked for Review</span>
+      <span class="lg"><span class="pb ar">5</span> Answered &amp; Marked</span>
+    </div>
+    <p style="margin-top:18px"><button class="btn btn-green" onclick="startTest()">I am ready to begin</button></p>
+  </div>
+</div>
+
+<!-- =============== TEST =============== -->
+<div id="test" class="hidden">
+  <div class="topbar">
+    <div><h2>SSC CGL Blitz Mock 9</h2><div class="sub">Quantitative Aptitude</div></div>
+    <div>Time Left: <span class="timer" id="timer">30:00</span></div>
+  </div>
+  <div class="sectionbar"><b>SECTIONS</b><span>Quantitative Aptitude</span></div>
+  <div class="layout">
+    <div class="main">
+      <div class="qhead"><b id="qno">Question No. 1</b><span>Marking Scheme: <b style="color:#2eaa5a">+2</b> / <b style="color:#c0392b">−0.5</b></span></div>
+      <div class="qbody"><div class="qtext" id="qtext"></div><div id="opts"></div></div>
+      <div class="qfoot">
+        <button class="btn btn-purple" onclick="markNext()">Mark for Review &amp; Next</button>
+        <button class="btn btn-light" onclick="clearResp()">Clear Response</button>
+        <button class="btn btn-light" onclick="go(cur-1)">Previous</button>
+        <span class="sp"></span>
+        <button class="btn btn-blue" onclick="saveNext()">Save &amp; Next</button>
+      </div>
+    </div>
+    <div class="side">
+      <div class="legend" id="legend"></div>
+      <div class="sec">Quantitative Aptitude</div>
+      <div class="palwrap"><div class="pal" id="pal"></div></div>
+      <div class="submitbox"><button class="btn btn-green" style="width:100%" onclick="confirmSubmit()">Submit Test</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- =============== RESULT =============== -->
+<div id="result" class="hidden">
+  <div class="topbar">
+    <div class="ttl"><span class="back" style="cursor:pointer" onclick="showSummary()">☰</span>
+      <div><h2>Tests</h2><div class="sub">SSC CGL Blitz Mock 9 – Maths • Solutions &amp; Analysis</div></div></div>
+    <div class="an-btn" style="cursor:pointer" onclick="showSummary()">ANALYTICS</div>
+  </div>
+  <div class="sectionbar"><b>SECTIONS</b><span>Test</span>
+    <span style="background:none;color:#222;margin-left:auto;padding:0;font-weight:normal">Score: <b id="scoreTop"></b></span></div>
+  <div class="layout">
+    <div class="main">
+      <div class="rqhead" id="rhead"></div>
+      <div class="qbody">
+        <div class="qtext" id="rtext"></div>
+        <div id="ropts"></div>
+        <div class="vsrow"><button class="vsbtn" onclick="toggleSol()">👁 View Solution</button><span>Click here to see the answer now</span></div>
+        <div id="rsol" class="hidden"></div>
+      </div>
+      <div class="qfoot">
+        <button class="btn btn-light" onclick="rgo(rc-1)">Previous</button>
+        <span class="sp"></span>
+        <button class="btn btn-light" onclick="rgo(rc+1)">Next</button>
+      </div>
+    </div>
+    <div class="side">
+      <div class="cnt" id="rcnt"></div>
+      <div class="sec">SECTION : Test</div>
+      <div class="palwrap"><div class="pal" id="rpal"></div></div>
+      <div class="submitbox" style="display:flex;gap:8px">
+        <button class="btn btn-light" style="flex:1" onclick="showSummary()">Summary</button>
+        <button class="btn btn-light" style="flex:1" onclick="location.reload()">Retake</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden"><div class="mbox" id="mbox"></div></div>
+
+<script>
+/* ===== CONFIG ===== */
+var MARK_RIGHT = 3, MARK_WRONG = 1, DURATION = 1800; // seconds
+
+/* ===== QUESTION DATA ===== */
+var Q = [
+{"c": "Statistics (Mean & Median)", "q": "The mean of 9 distinct positive integers is 28, and their median is 32. What is the maximum possible value of the largest integer in this set?", "o": ["104", "116", "108", "112"], "a": 2, "s": "Sum of 9 numbers = 9 × 28 = 252. The median (5th term) = 32.<br>To maximise the largest value, minimise the other eight: the smallest four distinct positive integers below the median are 1, 2, 3, 4, and the terms just above the median should be as small as possible: 33, 34, 35.<br>Sum of these 7 known terms = 1+2+3+4+32+33+34+35 = 144.<br>Largest integer = 252 − 144 = <b>108</b>."},
+{"c": "Statistics (Median)", "q": "In the set of observations 15, 22, 18, 35, 29, 42, 31, 26, and 38, if 18 is replaced by 33 and 22 is replaced by 30, then what is the difference between the new median and the original median?", "o": ["1", "3", "2", "4"], "a": 2, "s": "Original sorted set: 15,18,22,26,29,31,35,38,42 → median (5th term) = 29.<br>After replacement, new set: 15,26,29,30,31,33,35,38,42 → median (5th term) = 31.<br>Difference = 31 − 29 = <b>2</b>."},
+{"c": "Number System (HCF)", "q": "A merchant has 126 litres of mustard oil, 168 litres of sunflower oil, and 210 litres of olive oil. He wants to pack the oil in tins of equal capacity such that no two kinds of oil are mixed and each tin is completely filled. What is the minimum number of tins required?", "o": ["14", "12", "10", "16"], "a": 1, "s": "For minimum number of tins, the capacity of each tin must be the HCF of 126, 168 and 210.<br>HCF(126, 168, 210) = 42 litres.<br>Number of tins = 126/42 + 168/42 + 210/42 = 3 + 4 + 5 = <b>12</b>."},
+{"c": "Time & Work (Alternate Days)", "q": "Aman and Raman worked on alternate days, starting with Aman. The entire work was completed in 35 1/2 days. If Aman alone can finish the work in 28 days, then in how many days can Raman alone finish the same work?", "o": ["42", "49", "63", "56"], "a": 1, "s": "In 35 full days (odd), Aman worked 18 days and Raman worked 17 days; the half day on day 36 belongs to Raman (since day 36 is his turn).<br>Let Raman's time = R days. 18/28 + 17.5/R = 1 ⇒ 17.5/R = 5/14 ⇒ R = 17.5 × 14/5 = <b>49 days</b>."},
+{"c": "Geometry (Trapezium – Midpoint Theorem)", "q": "ABCD is a trapezium in which side AB is parallel to side CD. E and F are the mid-points of the non-parallel sides AD and BC, respectively. If the line segment EF intersects the diagonals AC and BD at points P and Q, respectively, and AB = 30 cm, CD = 14 cm, then find the length of PQ (in cm).", "o": ["11", "6", "8", "16"], "a": 2, "s": "EF (the median) = (AB + CD)/2 and PQ = (AB − CD)/2.<br>PQ = (30 − 14)/2 = 16/2 = <b>8 cm</b>."},
+{"c": "Trigonometry (Identities)", "q": "Find the value of (sec⁴θ − tan⁴θ − 1)cot²θ − (sin⁶θ + cos⁶θ + 3sin²θcos²θ).", "o": ["-1", "2", "0", "1"], "a": 3, "s": "sec⁴θ − tan⁴θ = (sec²θ−tan²θ)(sec²θ+tan²θ) = sec²θ+tan²θ.<br>So sec⁴θ−tan⁴θ−1 = (sec²θ−1)+tan²θ = tan²θ+tan²θ = 2tan²θ.<br>(2tan²θ)(cot²θ) = 2.<br>Also sin⁶θ+cos⁶θ = 1 − 3sin²θcos²θ, so sin⁶θ+cos⁶θ+3sin²θcos²θ = 1.<br>Final value = 2 − 1 = <b>1</b>."},
+{"c": "Compound Interest", "q": "If a sum of money increases by 60% in 4 years at simple interest, what will be the compound interest on ₹32,000 after 3 years at the same rate of interest, compounded annually?", "o": ["₹16,128", "₹16,668", "₹17,248", "₹15,488"], "a": 1, "s": "Rate = 60%/4 = 15% per annum.<br>Amount after 3 years = 32000 × (1.15)³ = 32000 × 1.520875 = ₹48,668.<br>Compound Interest = 48,668 − 32,000 = <b>₹16,668</b>."},
+{"c": "Mensuration (Cylinder)", "q": "The height of a right circular cylinder is 21/π cm and its curved surface area is 504 cm². What is the volume of the cylinder (in cm³)?", "o": ["3150", "3024", "2880", "2940"], "a": 1, "s": "CSA = 2πrh = 504. With h = 21/π: 2πr×(21/π) = 42r = 504 ⇒ r = 12 cm.<br>Volume = πr²h = π×144×(21/π) = 144×21 = <b>3024 cm³</b>."},
+{"c": "Linear Equations (Division into Parts)", "q": "A number 54 is divided into two parts such that the sum of 7 times the first part and 4 times the second part is 285. Find the value of 5 times the smaller part.", "o": ["115", "105", "125", "135"], "a": 0, "s": "Let the parts be f and (54 − f). 7f + 4(54 − f) = 285 ⇒ 3f + 216 = 285 ⇒ f = 23.<br>Other part = 31, so the smaller part is 23.<br>5 × 23 = <b>115</b>."},
+{"c": "Mensuration (Combined Solids)", "q": "A solid wooden model is constructed by attaching a hemisphere at one end of a circular cylinder and a cone at the other end. The common radius of the hemisphere, cylinder, and cone is 3.5 cm. If the height of the cylindrical part is 9 cm and the height of the conical part is 8 cm, find the total volume (in cm³) of the model. (Take π = 22/7)", "o": ["539", "616", "498", "572"], "a": 0, "s": "Volume = (2/3)πr³ + πr²h + (1/3)πr²H = πr²[(2/3)r + h + (1/3)H].<br>r = 3.5 = 7/2, so (2/3)(7/2) = 7/3; (1/3)(8) = 8/3; sum with h=9: 7/3+8/3+9 = 5+9 = 14.<br>Volume = (22/7)×(49/4)×14 = <b>539 cm³</b>."},
+{"c": "Time & Work (Efficiency)", "q": "A is 40% more efficient than B, and C is 20% less efficient than A. A and B start the work together, but after 7 days both leave, and C finishes the remaining work in 15 days. In how many days can A and C together complete 75% of the entire work?", "o": ["10 Days", "9 Days", "12 Days", "15 Days"], "a": 0, "s": "Let B = 5 units/day, so A = 7 units/day (40% more), and C = 7×0.8 = 5.6 units/day.<br>Work by A & B in 7 days = (7+5)×7 = 84 units. Work by C in 15 days = 15×5.6 = 84 units.<br>Total work = 168 units. Combined rate of A & C = 7+5.6 = 12.6 units/day.<br>75% of work = 126 units. Time = 126/12.6 = <b>10 Days</b>."},
+{"c": "Simplification (BODMAS)", "q": "The value of 7 + 36 × 6 ÷ (4 of 9) − 12 ÷ 4 × (3 of 2) is:", "o": ["1", "-7", "5", "-5"], "a": 3, "s": "4 of 9 = 36; 3 of 2 = 6.<br>36 × 6 ÷ 36 = 6. 12 ÷ 4 × 6 = 18.<br>7 + 6 − 18 = <b>−5</b>."},
+{"c": "Mensuration (Cube)", "q": "The length of the diagonal of a cube is 6√6 cm. What is the volume of the cube?", "o": ["216√2 cm³", "432√3 cm³", "432√2 cm³", "288√6 cm³"], "a": 2, "s": "Diagonal = a√3 ⇒ a = 6√6/√3 = 6√2 cm.<br>Volume = a³ = (6√2)³ = 216 × 2√2 = <b>432√2 cm³</b>."},
+{"c": "Time, Speed & Distance (Races)", "q": "In a 1200 m race, if Amit gives Bharat a head-start of 160 m, Amit wins the race by 10 seconds. However, if Amit gives Bharat a head-start of 40 seconds, Bharat wins the race by 100 m. Find the speed of Amit.", "o": ["8 m/s", "12 m/s", "9.6 m/s", "10 m/s"], "a": 3, "s": "Case 1: Bharat covers 1040 m while Amit covers 1200 m, with Amit finishing 10 s earlier: 1040/B = 1200/A + 10.<br>Case 2: Bharat given a 40 s head start wins by 100 m, i.e. while Bharat covers 1200 m (reaching 40 s early), Amit covers only 1100 m: 1100/A = 40 + 1200/B.<br>Solving these two equations simultaneously gives Amit's speed = <b>10 m/s</b>."},
+{"c": "Number System (LCM & Remainder)", "q": "What is the largest three-digit number that leaves a remainder of 5 when divided by 12, 15 and 20?", "o": ["905", "925", "960", "965"], "a": 3, "s": "LCM(12, 15, 20) = 60.<br>Largest three-digit multiple of 60 = 960.<br>Required number = 960 + 5 = <b>965</b>."},
+{"c": "Mensuration (Sphere – Ratios)", "q": "If the surface areas of two spheres are in the ratio 16 : 49, then what is the ratio of their volumes?", "o": ["64 : 343", "32 : 147", "4 : 7", "256 : 2401"], "a": 0, "s": "Ratio of radii = √16 : √49 = 4 : 7.<br>Ratio of volumes = 4³ : 7³ = <b>64 : 343</b>."},
+{"c": "Partnership", "q": "A, B and C enter into a partnership. A invests ₹15,000 for 8 months, B invests ₹18,000 for 10 months and C invests ₹20,000 for 12 months. B is a working partner and receives 10% of the total profit as his commission for managing the business. If the total profit earned at the end of the year is ₹25,000, what is the total share (in ₹) received by B?", "o": ["₹7,500", "₹10,000", "₹8,500", "₹12,000"], "a": 1, "s": "Investment ratio = (15000×8) : (18000×10) : (20000×12) = 120000 : 180000 : 240000 = 2 : 3 : 4.<br>B's commission = 10% of 25,000 = ₹2,500. Remaining profit = ₹22,500 divided in ratio 2:3:4 (9 parts); 1 part = ₹2,500.<br>B's profit share = 3 × 2500 = ₹7,500. Total for B = 7,500 + 2,500 = <b>₹10,000</b>."},
+{"c": "Probability", "q": "Two fair dice are thrown simultaneously and a fair coin is tossed twice. What is the probability of obtaining a sum of 9 on the dice and at least one head on the coin?", "o": ["1/18", "1/36", "1/12", "1/24"], "a": 2, "s": "P(sum of 9 on two dice) = 4/36 = 1/9 (pairs: (3,6),(4,5),(5,4),(6,3)).<br>P(at least one head in 2 tosses) = 1 − 1/4 = 3/4.<br>Required probability = (1/9) × (3/4) = <b>1/12</b>."},
+{"c": "Data Interpretation (Pie Chart)", "q": "The total monthly budget of a production unit is ₹1,80,000, which is spent across five heads: Raw Materials, Labour, Transportation, Marketing, and Maintenance. The amounts spent on Labour, Transportation, Marketing, and Maintenance are ₹45,000, ₹18,000, ₹27,000, and ₹36,000, respectively, and the remaining amount is spent on Raw Materials. If this expenditure is represented by a pie chart, then what is the central angle of the sector representing Raw Materials?", "o": ["72°", "108°", "120°", "96°"], "a": 1, "s": "Amount on Raw Materials = 1,80,000 − (45000+18000+27000+36000) = 1,80,000 − 1,26,000 = ₹54,000.<br>Central angle = (54000/180000) × 360° = <b>108°</b>."},
+{"c": "Ages", "q": "The present age of a father is 6 years less than twice the sum of the ages of his two children. Six years ago, his age was 3 times the sum of the ages of his two children at that time. If the ratio of the present ages of the two children is 5 : 3, what will be the ratio of the father's age to the elder child's age 6 years hence?", "o": ["16 : 9", "16 : 7", "15 : 7", "18 : 7"], "a": 1, "s": "Let children's present ages = 5x, 3x; father's present age f = 2(8x) − 6 = 16x − 6.<br>Six years ago: f − 6 = 3[(5x−6)+(3x−6)] ⇒ 16x−12 = 3(8x−12) = 24x−36 ⇒ 8x = 24 ⇒ x = 3.<br>Children's ages: 15, 9; father's age = 42.<br>Six years hence: father = 48, elder child = 21. Ratio = 48:21 = <b>16 : 7</b>."},
+{"c": "Geometry (Quadrilaterals)", "q": "The quadrilateral formed by joining the mid-points of the consecutive sides of a quadrilateral whose diagonals are perpendicular to each other is always a ________.", "o": ["square", "trapezium", "rectangle", "rhombus"], "a": 2, "s": "By the midpoint theorem (Varignon's theorem), the quadrilateral formed by joining the midpoints of consecutive sides is a parallelogram whose sides are parallel to the diagonals. If the diagonals of the original quadrilateral are perpendicular, the resulting parallelogram has adjacent sides perpendicular to each other, making it a <b>rectangle</b>."},
+{"c": "Mixtures & Alligation", "q": "Rice costing ₹30/kg and ₹45/kg are mixed and sold at ₹40.50/kg at a profit of 12.5%. Find the ratio of the cheaper to the dearer variety.", "o": ["2 : 3", "4 : 3", "3 : 2", "5 : 4"], "a": 2, "s": "Cost price of mixture = Selling price / (1 + profit%) = 40.50/1.125 = ₹36/kg.<br>By alligation: cheaper : dearer = (45−36) : (36−30) = 9 : 6 = <b>3 : 2</b>."},
+{"c": "Simple Interest", "q": "A certain sum of money invested at simple interest amounts to ₹9,300 in 3 years and to ₹10,800 in 5 1/2 years. If the rate of interest is increased by 25%, what will be the amount of the same sum in 4 years at the new rate?", "o": ["₹10,500", "₹10,200", "₹11,200", "₹9,800"], "a": 0, "s": "SI for 2.5 years = 10800 − 9300 = ₹1,500 ⇒ SI per year = ₹600.<br>Principal = 9300 − (3×600) = ₹7,500. Rate = 600/7500 ×100 = 8%.<br>New rate = 8 × 1.25 = 10%. Amount in 4 years = 7500 + (7500×10×4)/100 = 7500 + 3000 = <b>₹10,500</b>."},
+{"c": "Algebra (Simplification)", "q": "Simplify the following expression: (4p − 3q)² + (3p + 4q)² − (5p − 2q)²", "o": ["21q² + 20pq", "25q² − 20pq", "21q² − 20pq", "29q² + 20pq"], "a": 0, "s": "Expanding: (16p²−24pq+9q²) + (9p²+24pq+16q²) − (25p²−20pq+4q²).<br>p² terms: 16+9−25 = 0. pq terms: −24+24+20 = 20pq. q² terms: 9+16−4 = 21q².<br>Result = <b>21q² + 20pq</b>."},
+{"c": "Coordinate Geometry", "q": "Find the area of the triangle formed by the line 3x + 4y = 24 and the coordinate axes.", "o": ["12", "48", "36", "24"], "a": 3, "s": "x-intercept (y=0): x = 8. y-intercept (x=0): y = 6.<br>Area = (1/2) × 8 × 6 = <b>24</b>."},
+{"c": "Trigonometry (Standard Angles)", "q": "Find the value of sin150° + cos120° + tan135°.", "o": ["-1", "0", "2", "1"], "a": 0, "s": "sin150° = 1/2, cos120° = −1/2, tan135° = −1.<br>Sum = 1/2 − 1/2 − 1 = <b>−1</b>."},
+{"c": "Geometry (Circles)", "q": "A chord AB of a circle equals its radius. If C is on the minor arc AB, find ∠ACB.", "o": ["120°", "150°", "30°", "60°"], "a": 1, "s": "Since chord AB equals the radius, triangle OAB (O = centre) is equilateral, so the central angle ∠AOB = 60°.<br>The angle subtended at a point on the major arc = 30° (half of 60°).<br>Since ACBO is a cyclic quadrilateral situation, ∠ACB (point on minor arc) = 180° − 30° = <b>150°</b>."},
+{"c": "Statistics (Mean – Assumed Mean Method)", "q": "Find the mean of the distribution with classes 0–10, 10–20, 20–30, 30–40 and 40–50 and frequencies 5, 8, 12, 10 and 5.", "o": ["25.5", "24.5", "26.5", "25"], "a": 0, "s": "Midpoints: 5, 15, 25, 35, 45. Σfx = 5×5+8×15+12×25+10×35+5×45 = 25+120+300+350+225 = 1020.<br>N = 40. Mean = 1020/40 = <b>25.5</b>."},
+{"c": "Profit & Loss (Depreciation)", "q": "The value of a piece of equipment depreciates by 10% in the first year, 15% in the second year, and 20% in the third year. If the value of the equipment at the end of three years is ₹73,440, then what was its original value?", "o": ["₹1,28,000", "₹1,15,000", "₹1,25,000", "₹1,20,000"], "a": 3, "s": "V × 0.90 × 0.85 × 0.80 = 73,440 ⇒ V × 0.612 = 73,440 ⇒ V = <b>₹1,20,000</b>."},
+{"c": "Mensuration (Prism)", "q": "A right prism has an isosceles trapezium as its base. The parallel sides are 20 cm and 32 cm and each non-parallel side is 10 cm. If the prism's height is 15 cm, find its volume (in cm³).", "o": ["3120", "2400", "3900", "3600"], "a": 0, "s": "Difference of parallel sides = 12 cm, so each side extends by 6 cm; height of trapezium = √(10² − 6²) = √64 = 8 cm.<br>Area of trapezium = (1/2)(20+32)(8) = 208 cm².<br>Volume of prism = 208 × 15 = <b>3120 cm³</b>."}
+];
+
+/* ===== STATE ===== */
+var N = Q.length, cur = 0, rc = 0, remaining = DURATION, tick = null;
+var ans = [], visited = [], marked = [], tspent = [], name = "Candidate", submitted = false;
+for (var i=0;i<N;i++){ans.push(null);visited.push(false);marked.push(false);tspent.push(0);}
+var L = ["A","B","C","D"];
+function $(id){return document.getElementById(id);}
+function fmt(s){s=Math.max(0,Math.round(s));var m=Math.floor(s/60),r=s%60;return (m<10?"0":"")+m+":"+(r<10?"0":"")+r;}
+
+/* ===== TEST ===== */
+function startTest(){
+  $("intro").classList.add("hidden"); $("test").classList.remove("hidden");
+  renderTest();
+  tick = setInterval(function(){
+    remaining--; tspent[cur]++;
+    $("timer").textContent = fmt(remaining);
+    if (remaining<=0){ clearInterval(tick); finish(); }
+  },1000);
+}
+function stateOf(i){
+  if (!visited[i]) return "nv";
+  var a = ans[i]!==null, m = marked[i];
+  if (a&&m) return "ar"; if (m) return "mr"; if (a) return "an"; return "na";
+}
+function renderTest(){
+  visited[cur]=true;
+  var q=Q[cur];
+  $("qno").textContent="Question No. "+(cur+1);
+  $("qtext").innerHTML=q.q;
+  var h="";
+  q.o.forEach(function(t,i){
+    h+='<label class="opt"><input type="radio" name="o" '+(ans[cur]===i?"checked":"")+' onchange="ans['+cur+']='+i+';renderPal()"><span><b>('+L[i]+')</b>&nbsp; '+t+'</span></label>';
+  });
+  $("opts").innerHTML=h;
+  renderPal();
+}
+function renderPal(){
+  var h="",c={nv:0,na:0,an:0,mr:0,ar:0};
+  for (var i=0;i<N;i++){var s=stateOf(i);c[s]++;h+='<button class="pb '+s+(i===cur?" cur":"")+'" onclick="go('+i+')">'+(i+1)+'</button>';}
+  $("pal").innerHTML=h;
+  $("legend").innerHTML=
+   '<span class="lg"><span class="pb an">'+c.an+'</span>Answered</span>'+
+   '<span class="lg"><span class="pb na">'+c.na+'</span>Not Answered</span>'+
+   '<span class="lg"><span class="pb nv">'+c.nv+'</span>Not Visited</span>'+
+   '<span class="lg"><span class="pb mr">'+c.mr+'</span>Marked</span>'+
+   '<span class="lg" style="grid-column:1/3"><span class="pb ar">'+c.ar+'</span>Answered &amp; Marked (will be evaluated)</span>';
+}
+function go(i){ if(i<0||i>=N) return; cur=i; renderTest(); }
+function saveNext(){ marked[cur]=marked[cur]; if(cur<N-1) go(cur+1); else renderPal(); }
+function markNext(){ marked[cur]=true; if(cur<N-1) go(cur+1); else renderPal(); }
+function clearResp(){ ans[cur]=null; marked[cur]=false; renderTest(); }
+
+function confirmSubmit(){
+  var a=0; ans.forEach(function(x){if(x!==null)a++;});
+  $("mbox").innerHTML='<h3>Submit Test?</h3><p style="line-height:1.7">Answered: <b>'+a+'</b> &nbsp;|&nbsp; Not answered: <b>'+(N-a)+'</b> &nbsp;|&nbsp; Time left: <b>'+fmt(remaining)+'</b></p><p style="margin-top:12px">Once submitted, you cannot change your answers.</p><p style="margin-top:16px;display:flex;gap:10px"><button class="btn btn-green" onclick="finish()">Yes, Submit</button><button class="btn btn-light" onclick="closeModal()">Go Back</button></p>';
+  $("modal").classList.remove("hidden");
+}
+function closeModal(){ $("modal").classList.add("hidden"); }
+
+/* ===== RESULT ===== */
+function statusOf(i){ if(ans[i]===null) return "skip"; return ans[i]===Q[i].a?"ok":"bad"; }
+function stats(){
+  var s={ok:0,bad:0,skip:0,score:0,time:0};
+  for(var i=0;i<N;i++){var t=statusOf(i);s[t]++; s.time+=tspent[i];}
+  s.score = s.ok*MARK_RIGHT - s.bad*MARK_WRONG;
+  return s;
+}
+function finish(){
+  if(submitted) return; submitted=true; clearInterval(tick); closeModal();
+  $("test").classList.add("hidden"); $("result").classList.remove("hidden");
+  var s=stats();
+  try{ logResult({test:"Blitz Mock 9", subject:"Mathematics", score:s.score, total:N*MARK_RIGHT, seconds:s.time, wrong:qlists().wrong.join(", "), skipped:qlists().skip.join(", ")}); }catch(e){}
+  $("scoreTop").textContent=s.score+" / "+(N*MARK_RIGHT);
+  $("rcnt").innerHTML='<span><em style="background:#2eaa5a;border-color:#2eaa5a">'+s.ok+'</em> Correct</span><span><em style="background:#fff;color:#000">'+s.skip+'</em> Unattempted</span><span><em style="background:#c0392b;border-color:#c0392b">'+s.bad+'</em> Incorrect</span>';
+  rc=0; renderRes(); window.scrollTo(0,0); showSummary();
+}
+function renderRes(){
+  var q=Q[rc], u=ans[rc], st=statusOf(rc);
+  var mk = st==="ok"?"+"+MARK_RIGHT : (st==="bad"?"−"+MARK_WRONG:"0");
+  var bl = st==="ok"?"Correct":(st==="bad"?"Incorrect":"Skipped");
+  $("rhead").innerHTML='<b>Question No.'+(rc+1)+'</b><span class="badge b-'+st+'">'+bl+'</span><span>⏱ You: <b>'+fmt(tspent[rc])+'</b></span><span style="color:#aaa">|</span><span>Marks <span class="mk" style="background:'+(st==="ok"?"#2eaa5a":st==="bad"?"#c0392b":"#777")+'">'+mk+'</span></span><span style="margin-left:auto;color:#667">Topic: '+q.c+'</span>';
+  $("rtext").innerHTML=q.q;
+  var h="";
+  q.o.forEach(function(t,i){
+    var cls="ropt", tag="";
+    if(i===q.a){cls+=" right"; tag='<span class="tag g">✓ Correct Answer'+(u===i?" (Your Answer)":"")+'</span>';}
+    else if(i===u){cls+=" wrong"; tag='<span class="tag r">✗ Your Answer</span>';}
+    h+='<div class="'+cls+'"><span class="rd"></span><span>('+L[i]+') '+t+'</span>'+tag+'</div>';
+  });
+  $("ropts").innerHTML=h;
+  $("rsol").className="hidden";
+  $("rsol").innerHTML='<div class="solbox"><h4>Solution</h4>'+q.s+'<div class="ans">Hence, option ('+L[q.a]+') is correct.</div></div>';
+  var p="";
+  for(var i=0;i<N;i++){p+='<button class="rp '+statusOf(i)+(i===rc?" cursel":"")+'" onclick="rgo('+i+')">'+(i+1)+'</button>';}
+  $("rpal").innerHTML=p;
+}
+function rgo(i){ if(i<0||i>=N) return; rc=i; renderRes(); }
+function toggleSol(){ $("rsol").classList.toggle("hidden"); }
+
+function qlists(){
+  var w=[],k=[];
+  for(var i=0;i<N;i++){var t=statusOf(i); if(t==="bad")w.push(i+1); else if(t==="skip")k.push(i+1);}
+  return {wrong:w,skip:k};
+}
+function showSummary(){
+  var ql=qlists();
+  var s=stats(), att=s.ok+s.bad, acc=att?Math.round(100*s.ok/att):0;
+  var cats={}, order=[];
+  for(var i=0;i<N;i++){var c=Q[i].c; if(!cats[c]){cats[c]={n:0,ok:0,bad:0,sk:0,t:0};order.push(c);} var o=cats[c]; o.n++; o.t+=tspent[i]; var st=statusOf(i); if(st==="ok")o.ok++; else if(st==="bad")o.bad++; else o.sk++;}
+  var rows="";
+  order.forEach(function(c){var o=cats[c]; rows+='<tr><td>'+c+'</td><td>'+o.n+'</td><td>'+o.ok+'</td><td>'+o.bad+'</td><td>'+o.sk+'</td><td>'+fmt(o.t)+'</td></tr>';});
+  $("mbox").innerHTML='<h3>Result Summary</h3>'+
+   '<table><tr><th>Score</th><th>Attempted</th><th>Correct</th><th>Incorrect</th><th>Accuracy</th><th>Time Used</th></tr><tr><td><b>'+s.score+' / '+(N*MARK_RIGHT)+'</b></td><td>'+att+' / '+N+'</td><td style="color:#1f8a46"><b>'+s.ok+'</b></td><td style="color:#c0392b"><b>'+s.bad+'</b></td><td>'+acc+'%</td><td>'+fmt(s.time)+'</td></tr></table>'+
+   '<p style="font-size:13px;color:#555;margin-bottom:10px">Benchmark from the series: under 22 attempts needs work, 22 is doable, 24 is very good, and 27 is the perfect score (max target).</p>'+
+   '<h3 style="font-size:15px">Topic-wise Analysis</h3><table><tr><th>Topic</th><th>Qs</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>Time</th></tr>'+rows+'</table>'+
+   '<h3 style="font-size:15px">Question-wise</h3><table><tr><th style="width:90px;text-align:left">Wrong</th><td style="color:#c0392b">'+(ql.wrong.join(", ")||"None")+'</td></tr><tr><th style="text-align:left">Skipped</th><td>'+(ql.skip.join(", ")||"None")+'</td></tr></table>'+
+   '<button class="btn btn-primary" onclick="closeModal()">Review Solutions</button>';
+  $("modal").classList.remove("hidden");
+}
+</script>
+</body>
+</html>
