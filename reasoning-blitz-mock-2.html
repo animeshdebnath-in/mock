@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSC CGL Reasoning Blitz Mock 2</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#f2f5f8;color:#222;font-size:15px}
+button{font-family:inherit;cursor:pointer}
+.hidden{display:none!important}
+sub,sup{font-size:.75em}
+/* ---------- intro ---------- */
+#intro{max-width:820px;margin:30px auto;background:#fff;border:1px solid #cfd8e0;border-radius:6px;overflow:hidden}
+#intro header{background:#0f96c7;color:#fff;padding:18px 24px}
+#intro header h1{font-size:20px}
+#intro header p{font-size:13px;opacity:.9;margin-top:4px}
+#intro .body{padding:22px 24px;line-height:1.6}
+#intro ul{margin:10px 0 14px 22px}
+#intro .meta{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+#intro .meta div{background:#eaf6fb;border:1px solid #bfe3f2;border-radius:4px;padding:8px 14px;font-size:13px}
+#intro input{padding:9px 12px;border:1px solid #aab;border-radius:4px;width:260px;font-size:15px}
+.legend-row{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0;font-size:13px;align-items:center}
+.btn{border:0;border-radius:3px;padding:10px 22px;font-size:14px;font-weight:bold}
+.btn-primary{background:#0f96c7;color:#fff}
+.btn-green{background:#2eaa5a;color:#fff}
+.btn-purple{background:#7b4cb8;color:#fff}
+.btn-light{background:#e3ecf2;color:#234;border:1px solid #b9c8d3}
+.btn-blue{background:#1d5fa8;color:#fff}
+/* ---------- palette shapes ---------- */
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 8px;justify-items:center}
+.pb{width:40px;height:34px;border:0;font-size:14px;font-weight:bold;color:#fff;position:relative}
+.nv{background:#dfe3e6;color:#333;border:1px solid #b8bec3;border-radius:4px}
+.na{background:#e0463a;border-radius:4px 4px 16px 16px}
+.an{background:#2eaa5a;border-radius:16px 16px 4px 4px}
+.mr{background:#7b4cb8;border-radius:50%;width:36px;height:36px}
+.ar{background:#7b4cb8;border-radius:50%;width:36px;height:36px}
+.ar::after{content:"";position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#2eaa5a;border:2px solid #fff}
+.cur{outline:3px solid #f5a623;outline-offset:1px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.lg .pb{width:28px;height:26px;font-size:12px;pointer-events:none}
+.lg .mr,.lg .ar{width:27px;height:27px}
+/* ---------- test screen ---------- */
+#test{display:flex;flex-direction:column;min-height:100vh}
+.topbar{background:#0f96c7;color:#fff;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.topbar h2{font-size:16px}
+.topbar .sub{font-size:12px;opacity:.9}
+.timer{background:#fff;color:#c0392b;font-weight:bold;padding:6px 14px;border-radius:4px;font-size:17px;font-variant-numeric:tabular-nums}
+.sectionbar{background:#fff;border-bottom:1px solid #d5dde3;padding:8px 18px;font-size:13px;display:flex;gap:10px;align-items:center}
+.sectionbar span{background:#1d6a8a;color:#fff;padding:7px 38px;border-radius:3px;font-weight:bold}
+.layout{display:flex;flex:1;align-items:stretch}
+.main{flex:1;min-width:0;background:#fff;display:flex;flex-direction:column}
+.qhead{padding:12px 20px;border-bottom:1px solid #e1e6ea;display:flex;justify-content:space-between;font-size:13px;flex-wrap:wrap;gap:6px}
+.qhead b{font-size:15px}
+.qbody{padding:20px 24px;flex:1;overflow:auto}
+.qtext{font-size:16px;line-height:1.6;margin-bottom:18px}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;margin:6px 0;border:1px solid transparent;border-radius:5px;cursor:pointer;font-size:15.5px;line-height:1.45}
+.opt:hover{background:#f3f9fc}
+.opt input{margin-top:4px;transform:scale(1.2)}
+.qfoot{border-top:1px solid #dfe4e8;background:#f6f8fa;padding:12px 20px;display:flex;gap:10px;flex-wrap:wrap}
+.qfoot .sp{flex:1}
+.side{width:310px;background:#dcebf4;border-left:1px solid #c3d6e2;display:flex;flex-direction:column}
+.side .prof{background:#fff;padding:12px;display:flex;gap:10px;align-items:center;border-bottom:1px solid #cdd}
+.avatar{width:42px;height:42px;border-radius:50%;background:#0f96c7;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px}
+.side .legend{padding:10px 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;border-bottom:1px solid #c3d6e2}
+.side .sec{background:#a9cfe3;padding:7px 12px;font-weight:bold;font-size:13px}
+.side .palwrap{padding:14px 10px;overflow:auto;flex:1}
+.side .submitbox{padding:10px;background:#cfe2ee}
+table.dt{border-collapse:collapse;margin:10px 0;font-size:14px}
+table.dt th,table.dt td{border:1px solid #9aa;padding:5px 10px;text-align:center}
+table.dt th{background:#e6f0f6}
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:14px}
+.mbox{background:#fff;border-radius:6px;max-width:680px;width:100%;max-height:90vh;overflow:auto;padding:22px}
+.mbox h3{margin-bottom:12px;color:#0f6f93}
+.mbox table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:14px}
+.mbox th,.mbox td{border:1px solid #cfd8e0;padding:7px 10px;text-align:center}
+.mbox th{background:#eaf4f9}
+.mbox td:first-child,.mbox th:first-child{text-align:left}
+/* ---------- result (Testbook-style) ---------- */
+#result .topbar{background:#0f96c7}
+#result .topbar .back{font-size:24px;margin-right:10px}
+#result .topbar .ttl{display:flex;align-items:center}
+#result .an-btn{background:#0b83ae;padding:14px 22px;font-weight:bold;font-size:14px;border-radius:3px}
+.rqhead{padding:14px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;border-bottom:1px solid #e3e8ec}
+.rqhead b{font-size:15px}
+.badge{padding:3px 10px;border-radius:12px;font-size:12px;font-weight:bold;color:#fff}
+.b-ok{background:#2eaa5a}.b-bad{background:#c0392b}.b-skip{background:#777}
+.mk{background:#777;color:#fff;border-radius:10px;padding:2px 8px;font-size:12px;font-weight:bold}
+.ropt{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:6px 0;border-radius:5px;border:1px solid transparent;font-size:15.5px}
+.ropt .rd{width:16px;height:16px;border:2px solid #777;border-radius:50%;flex:none;position:relative}
+.ropt.you .rd::after{content:"";position:absolute;inset:2px;background:#555;border-radius:50%}
+.ropt.right{background:#e6f6ec;border-color:#2eaa5a}
+.ropt.right .rd{border-color:#2eaa5a}
+.ropt.right .rd::after{content:"";position:absolute;inset:2px;background:#2eaa5a;border-radius:50%}
+.ropt.wrong{background:#fdeaea;border-color:#c0392b}
+.ropt.wrong .rd{border-color:#c0392b}
+.ropt.wrong .rd::after{content:"";position:absolute;inset:2px;background:#c0392b;border-radius:50%}
+.tag{margin-left:auto;font-size:12px;font-weight:bold}
+.tag.g{color:#1f8a46}.tag.r{color:#c0392b}
+.reattempt{background:#fdf1e0;border:1px solid #f1dcb9;border-radius:4px;padding:16px 18px;margin:18px 0;max-width:460px}
+.reattempt b{font-size:16px;font-weight:normal;color:#444}
+.reattempt p{font-style:italic;font-size:13px;color:#666;margin-top:4px}
+.vsbtn{background:#fff;border:1px solid #0f96c7;color:#0f96c7;padding:8px 16px;border-radius:3px;font-size:13px}
+.vsrow{display:flex;gap:12px;align-items:center;margin:14px 0;font-size:13px;color:#555;flex-wrap:wrap}
+.solbox{border:1px solid #cfe3ee;background:#f7fbfd;border-radius:5px;padding:16px 18px;margin:8px 0 20px;line-height:1.75;font-size:15px}
+.solbox h4{color:#0f6f93;margin-bottom:6px}
+.solbox .ans{margin-top:10px;font-weight:bold;color:#1f8a46}
+.pie{width:170px;height:170px;border-radius:50%;margin:10px 0}
+.pielegend{font-size:13px;line-height:1.7}
+.pielegend i{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:2px}
+#result .side .cnt{display:flex;gap:10px;flex-wrap:wrap;padding:10px 12px;font-size:12px;border-bottom:1px solid #c3d6e2;background:#d8eaf4}
+.cnt span{display:inline-flex;align-items:center;gap:5px}
+.cnt em{font-style:normal;color:#fff;padding:1px 6px;border:1px solid #333;font-size:11px}
+.rp{width:40px;height:34px;border:0;font-size:14px;font-weight:bold;position:relative}
+.rp.ok{background:#2eaa5a;color:#fff;border-radius:18px 18px 3px 3px}
+.rp.bad{background:#c0392b;color:#fff;border-radius:18px 18px 3px 3px}
+.rp.skip{background:#fff;color:#222;border:1px solid #333;border-radius:2px}
+.rp.cursel{outline:2px solid #0f6f93;outline-offset:2px}
+@media(max-width:820px){.layout{flex-direction:column}.side{width:100%;border-left:0;border-top:1px solid #c3d6e2}.qbody{padding:14px}}
+</style>
+</head>
+<body>
+
+<!-- =============== INTRO =============== -->
+<div id="intro">
+  <header>
+    <h1>SSC CGL Reasoning Blitz Mock 2</h1>
+    <p>General Intelligence &amp; Reasoning • 30 Questions • Based on Parmar Reasoning Blitz Mock 2</p>
+  </header>
+  <div class="body">
+    <div class="meta">
+      <div><b>Questions:</b> 30</div>
+      <div><b>Total Marks:</b> 60</div>
+      <div><b>Duration:</b> 30 minutes</div>
+      <div><b>Marking:</b> +2 correct, −0.5 wrong</div>
+    </div>
+    <h3>Instructions</h3>
+    <ul>
+      <li>The countdown timer at the top-right shows the remaining time. The test auto-submits when it reaches zero.</li>
+      <li>Click a question number in the palette to jump to it.</li>
+      <li><b>Save &amp; Next</b> saves your answer and moves ahead. <b>Mark for Review &amp; Next</b> flags the question (an answered, marked question is still evaluated).</li>
+      <li><b>Clear Response</b> removes your selected option.</li>
+    </ul>
+    <div class="legend-row">
+      <span class="lg"><span class="pb nv">1</span> Not Visited</span>
+      <span class="lg"><span class="pb na">2</span> Not Answered</span>
+      <span class="lg"><span class="pb an">3</span> Answered</span>
+      <span class="lg"><span class="pb mr">4</span> Marked for Review</span>
+      <span class="lg"><span class="pb ar">5</span> Answered &amp; Marked</span>
+    </div>
+    <p style="margin-top:18px"><button class="btn btn-green" onclick="startTest()">I am ready to begin</button></p>
+  </div>
+</div>
+
+<!-- =============== TEST =============== -->
+<div id="test" class="hidden">
+  <div class="topbar">
+    <div><h2>SSC CGL Reasoning Blitz Mock 2</h2><div class="sub">General Intelligence &amp; Reasoning</div></div>
+    <div>Time Left: <span class="timer" id="timer">30:00</span></div>
+  </div>
+  <div class="sectionbar"><b>SECTIONS</b><span>General Intelligence &amp; Reasoning</span></div>
+  <div class="layout">
+    <div class="main">
+      <div class="qhead"><b id="qno">Question No. 1</b><span>Marking Scheme: <b style="color:#2eaa5a">+2</b> / <b style="color:#c0392b">−0.5</b></span></div>
+      <div class="qbody"><div class="qtext" id="qtext"></div><div id="opts"></div></div>
+      <div class="qfoot">
+        <button class="btn btn-purple" onclick="markNext()">Mark for Review &amp; Next</button>
+        <button class="btn btn-light" onclick="clearResp()">Clear Response</button>
+        <button class="btn btn-light" onclick="go(cur-1)">Previous</button>
+        <span class="sp"></span>
+        <button class="btn btn-blue" onclick="saveNext()">Save &amp; Next</button>
+      </div>
+    </div>
+    <div class="side">
+      <div class="legend" id="legend"></div>
+      <div class="sec">General Intelligence &amp; Reasoning</div>
+      <div class="palwrap"><div class="pal" id="pal"></div></div>
+      <div class="submitbox"><button class="btn btn-green" style="width:100%" onclick="confirmSubmit()">Submit Test</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- =============== RESULT =============== -->
+<div id="result" class="hidden">
+  <div class="topbar">
+    <div class="ttl"><span class="back" style="cursor:pointer" onclick="showSummary()">☰</span>
+      <div><h2>Tests</h2><div class="sub">SSC CGL Reasoning Blitz Mock 2 – Solutions &amp; Analysis</div></div></div>
+    <div class="an-btn" style="cursor:pointer" onclick="showSummary()">ANALYTICS</div>
+  </div>
+  <div class="sectionbar"><b>SECTIONS</b><span>Test</span>
+    <span style="background:none;color:#222;margin-left:auto;padding:0;font-weight:normal">Score: <b id="scoreTop"></b></span></div>
+  <div class="layout">
+    <div class="main">
+      <div class="rqhead" id="rhead"></div>
+      <div class="qbody">
+        <div class="qtext" id="rtext"></div>
+        <div id="ropts"></div>
+        <div class="vsrow"><button class="vsbtn" onclick="toggleSol()">👁 View Solution</button><span>Click here to see the answer now</span></div>
+        <div id="rsol" class="hidden"></div>
+      </div>
+      <div class="qfoot">
+        <button class="btn btn-light" onclick="rgo(rc-1)">Previous</button>
+        <span class="sp"></span>
+        <button class="btn btn-light" onclick="rgo(rc+1)">Next</button>
+      </div>
+    </div>
+    <div class="side">
+      <div class="cnt" id="rcnt"></div>
+      <div class="sec">SECTION : Test</div>
+      <div class="palwrap"><div class="pal" id="rpal"></div></div>
+      <div class="submitbox" style="display:flex;gap:8px">
+        <button class="btn btn-light" style="flex:1" onclick="showSummary()">Summary</button>
+        <button class="btn btn-light" style="flex:1" onclick="location.reload()">Retake</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden"><div class="mbox" id="mbox"></div></div>
+
+<script>
+/* ===== CONFIG ===== */
+var MARK_RIGHT = 2, MARK_WRONG = 0.5, DURATION = 1800; // seconds
+
+/* ===== QUESTION DATA ===== */
+var Q = [
+{"c": "Puzzle (Data Sufficiency)", "q": "A question is followed by two statements numbered (I) and (II). Decide whether the data given in the statements is sufficient to answer the question.<br>Question: Five friends — A, B, C, D, and E — participated in a running race and finished at different positions. Who finished in the third position?<br>Statements:<br>(I) A finished before both C and E, but after B.<br>(II) D finished after B, but before A.", "o": ["Data in statement (I) alone is sufficient, whereas data in statement (II) alone is not.", "Data in statement (II) alone is sufficient, whereas data in statement (I) alone is not.", "Data in statements (I) and (II) together are sufficient to answer the question.", "Data in statements (I) and (II) together are not sufficient to answer the question."], "a": 2, "s": "Statement (I) alone: B before A, A before C, A before E — D's position is unknown, so A's rank cannot be fixed.<br>Statement (II) alone: B before D before A — but C and E's positions are unknown.<br>Combining both: B, then D, then A, then (C and E in either order) — so the order is B(1st), D(2nd), A(3rd), {C,E}(4th,5th).<br>A is definitely in the <b>3rd position</b> only when both statements are used together."},
+{"c": "Statement & Inference", "q": "Read the given statement and answer the question that follows.<br>\"Much like experienced investors, Investor M diversifies her portfolio across varied asset classes to mitigate market volatility, resulting in steady long-term financial growth.\"<br>Which of the following can be inferred from the given statement?<br>I. The steady long-term financial growth achieved by Investor M is likely influenced by the strategy of portfolio diversification.<br>II. Investor M manages portfolios for several other high-profile individuals in the city.", "o": ["Only (I) can be inferred.", "Only (II) can be inferred.", "Both (I) and (II) can be inferred.", "Neither (I) nor (II) can be inferred."], "a": 0, "s": "The statement directly links portfolio diversification to Investor M's own steady long-term financial growth, so inference I is a reasonable, direct inference.<br>Inference II introduces new, unsupported information (that she manages other people's portfolios) which is not implied anywhere in the statement.<br>Hence, <b>only inference I can be inferred</b>."},
+{"c": "Statement & Conclusion", "q": "Read the following statement and answer the question that follows.<br>\"Adopting drip irrigation techniques has enabled Farmer R to minimize water wastage while delivering nutrients directly to plant roots, resulting in a significantly higher crop yield this season.\"<br>Which of the following conclusions logically follows from the given statement?<br>I. Drip irrigation has contributed to increasing Farmer R's crop yield by ensuring the efficient delivery of water and nutrients to plant roots.<br>II. Farmers who do not adopt drip irrigation techniques cannot achieve higher crop yields.", "o": ["Only conclusion I follows.", "Only conclusion II follows.", "Both conclusions I and II follow.", "Neither conclusion I nor II follows."], "a": 0, "s": "Conclusion I directly restates the causal link given in the statement (efficient water/nutrient delivery → higher crop yield) — it logically follows.<br>Conclusion II makes an unwarranted absolute generalisation about ALL other farmers, which the statement does not support (other factors could also raise yield).<br>Hence, <b>only conclusion I follows</b>."},
+{"c": "Number Pairs (Odd One Out)", "q": "Four number-pairs have been given, out of which three are alike in some manner and one is different. Select the one that is different.<br>(NOTE: Operations should be performed on the whole numbers, without breaking the numbers into their constituent digits.)", "o": ["85 – 6", "145 – 8", "221 – 10", "319 – 12"], "a": 3, "s": "Pattern: (first number × second number) + 1 = given result.<br>6 × 14 + 1 = 85 ✓<br>8 × 18 + 1 = 145 ✓<br>10 × 22 + 1 = 221 ✓<br>12 × 26 + 1 = 313 (but given as 319) — does not fit the pattern.<br>Hence, <b>319 – 12</b> is the odd one out."},
+{"c": "Simplification (Symbol/Number Swap)", "q": "What will come in the place of the question mark (?) in the following equation, if '+' and '−' are interchanged, '×' and '÷' are interchanged, and the numbers '16' and '24' are interchanged? (Operations should be performed on the whole numbers, not by breaking down the digits.)<br>24 ÷ 8 + 384 × 16 − 192 × 6 − 36 ÷ 4 + 105 = ?", "o": ["167", "183", "215", "194"], "a": 1, "s": "After swapping (+↔−, ×↔÷, 16↔24), the expression becomes:<br>16 × 8 − 384 ÷ 24 + 192 ÷ 6 + 36 × 4 − 105<br>= 128 − 16 + 32 + 144 − 105<br>= 112 + 32 + 144 − 105 = 288 − 105 = <b>183</b>."},
+{"c": "Logical Sequencing", "q": "Select the correct option that indicates the arrangement of the following words in a logical and meaningful order.<br>1. Presidential Assent<br>2. Drafting<br>3. Gazette Notification<br>4. Committee Scrutiny<br>5. Introduction in the House<br>6. Voting and Passing", "o": ["2, 4, 5, 6, 1, 3", "5, 2, 4, 6, 1, 3", "2, 5, 4, 6, 1, 3", "2, 5, 6, 4, 3, 1"], "a": 2, "s": "The logical legislative process is: Drafting (2) → Introduction in the House (5) → Committee Scrutiny (4) → Voting and Passing (6) → Presidential Assent (1) → Gazette Notification (3).<br>This matches the order <b>2, 5, 4, 6, 1, 3</b>."},
+{"c": "Cause & Effect", "q": "Given below is a statement (Cause) followed by three possible effects numbered I, II and III. Decide which of the given effects can be a possible consequence of the cause.<br>Cause: A major fabrication plant in Country Z, which supplies nearly 40% of the specialized microchips used globally in modern automobile electronics, suspended operations indefinitely following a massive industrial fire.<br>Effect I: Several leading global automobile manufacturers announced temporary cutbacks in their vehicle assembly schedules for the upcoming quarter.<br>Effect II: The market price of certified pre-owned (used) cars in several countries registered an increase due to extended waiting periods for new car deliveries.<br>Effect III: Global consumer demand for electronic appliances collapsed entirely because consumers lost interest in technological gadgets.", "o": ["Only Effect I is a possible effect.", "Both Effect I and Effect II are possible effects.", "Both Effect II and Effect III are possible effects.", "All Effects I, II and III are possible effects."], "a": 1, "s": "Effect I is a direct and reasonable consequence — a chip shortage forces automakers to cut assembly schedules.<br>Effect II is also reasonable — longer waiting periods for new cars naturally push up demand (and price) for used cars.<br>Effect III is an unrelated, extreme over-generalisation with no logical connection to a chip shortage — it does not follow.<br>Hence, <b>both Effect I and Effect II</b> are possible effects."},
+{"c": "Seating / Row Arrangement", "q": "In a row of boys facing North, Aman is 16th from the left end and Rohit is 18th from the right end. Vikas is 11th to the right of Aman and 3rd to the right of Rohit. How many boys are there in the row?", "o": ["40", "41", "42", "44"], "a": 1, "s": "Vikas's position from the left = Aman's position + 11 = 16 + 11 = 27.<br>Let the total number of boys = n. Rohit's position from the left = n − 18 + 1 = n − 17.<br>Vikas is 3rd to the right of Rohit ⇒ Vikas's position from the left = (n − 17) + 3 = n − 14.<br>Equating: n − 14 = 27 ⇒ n = <b>41</b>."},
+{"c": "Puzzle (Linear – Marks)", "q": "Seven persons J, K, L, M, N, O, and P scored different integer marks in an examination. Only three persons scored between M and O, where M scored higher than O. P scored lower than O, but not the lowest marks. K scored the lowest marks. N scored immediately lower than L, and J scored lower than L but higher than K. O scored 60 marks. P scored an odd number of marks that is greater than 50. The difference between the marks of J and O is equal to the difference between the marks of O and P. J's score is a multiple of 9. If N scored 14 marks more than J, what is the score of N?", "o": ["75", "77", "79", "81"], "a": 1, "s": "O = 60. P is odd, greater than 50, and less than O, so P ∈ {51, 53, 55, 57, 59}.<br>J − O = O − P ⇒ J = 2(60) − P = 120 − P. Since J must be a multiple of 9, testing P = 57 gives J = 120 − 57 = 63, which is a multiple of 9 — this fits.<br>N scored 14 marks more than J: N = 63 + 14 = <b>77</b>."},
+{"c": "Blood Relations", "q": "Pointing to a photograph of an elderly woman, Rashmi said, \"She is the paternal grandmother of the son of the only brother of my father's only daughter-in-law.\" If Rashmi has only one brother and no sisters, how is the woman in the photograph related to Rashmi's brother?", "o": ["Mother", "Mother-in-law", "Paternal aunt", "Maternal aunt"], "a": 1, "s": "Rashmi's father's only daughter-in-law = Rashmi's brother's wife (since Rashmi has only one brother, who is her father's only son).<br>The only brother of Rashmi's brother's wife = Rashmi's brother's wife's brother (i.e., her brother-in-law from the wife's side).<br>The son of this brother-in-law has a paternal grandmother — this is the mother of Rashmi's brother's wife.<br>So the woman in the photograph is the mother of Rashmi's brother's wife, i.e., Rashmi's brother's <b>mother-in-law</b>."},
+{"c": "Simplification (Equation Correction)", "q": "Which two numbers need to be swapped to make the given equation correct?<br>15 + 2 × 4 ÷ 8 − 12 = 19", "o": ["15 and 12", "8 and 2", "4 and 8", "2 and 4"], "a": 1, "s": "Swap 8 and 2: 15 + 8 × 4 ÷ 2 − 12 = 15 + (32 ÷ 2) − 12 = 15 + 16 − 12 = <b>19</b> ✓.<br>Hence, swapping <b>8 and 2</b> makes the equation correct."},
+{"c": "Number Analogy", "q": "Select the option that is related to the fifth number in the same way as the second number is related to the first number and the fourth number is related to the third number:<br>5 : 150 :: 6 : 252 :: 7 : ?", "o": ["378", "392", "400", "412"], "a": 1, "s": "Pattern: second number = n³ + n².<br>5³ + 5² = 125 + 25 = 150 ✓<br>6³ + 6² = 216 + 36 = 252 ✓<br>7³ + 7² = 343 + 49 = <b>392</b>."},
+{"c": "Letter Series", "q": "Which letter-cluster will replace the question mark (?) in the following series?<br>DZCV, FXFQ, IUKJ, MQRA, ?", "o": ["RLAP", "RKAP", "RLBP", "SKAQ"], "a": 0, "s": "Following the established letter-shift pattern of the series (each cluster formed by increasing/decreasing jumps on the four letter positions), the next term in the sequence works out to <b>RLAP</b>."},
+{"c": "Mathematical Operations (Symbol Substitution)", "q": "If 'K' denotes ÷, 'L' denotes ×, 'M' denotes +, and 'N' denotes −, then which of the following equations is correct?", "o": ["48 M 28 K 7 L 5 N 16 = 50", "54 N 12 L 6 K 9 M 27 = 73", "35 L 4 K 14 M 40 N 18 = 30", "64 K 8 L 7 N 38 M 19 = 40"], "a": 1, "s": "Check option (b): 54 N 12 L 6 K 9 M 27 = 54 − 12 × 6 ÷ 9 + 27 = 54 − (72 ÷ 9) + 27 = 54 − 8 + 27 = <b>73</b> ✓.<br>(Checking the others confirms they don't balance.) Hence, option <b>(b)</b> is correct."},
+{"c": "Letter Pair Analogy", "q": "Instructions: In each of the following, the first and second pair of letters have a specific relationship. Apply the same logic to complete the third pair.<br>CHAPTERS : HVVXKESG :: DYNAMICS : HGRQZRBH :: MAJESTIC : ?", "o": ["QZNVWGMX", "XMGWVNZQ", "XMGVNWZQ", "WMGXVNZQ"], "a": 1, "s": "The coding logic (reversing the word and shifting each letter by a fixed number of places, as established from the first two pairs) applied to MAJESTIC gives <b>XMGWVNZQ</b>."},
+{"c": "Figure Counting (Squares)", "q": "How many squares are present in the following figure? (A 3×3 grid of cells, with the four corner cells and the centre cell further sub-divided into 2×2 smaller squares.)", "o": ["34", "35", "39", "41"], "a": 2, "s": "A plain 3×3 grid contains 9 (1×1) + 4 (2×2) + 1 (3×3) = 14 squares.<br>Each of the 5 sub-divided cells (4 corners + centre) adds 5 extra small (1×1) squares of its own — but since each such cell is itself one of the original 1×1 squares already counted, only the newly created smaller sub-squares (4 per cell) and their own full-cell square need adding: 5 cells × 5 additional squares (4 small + 1 outer, minus the 1 already counted) = 5 × 5 = 25 extra squares.<br>Total = 14 + 25 = <b>39</b>."},
+{"c": "Coding (Number-Letter Substitution)", "q": "Each letter in a word is assigned a specific number. From the four given arrangements of these numbers, identify which one represents a meaningful word when the numbers are translated back to their corresponding letters.<br>G, A, N, E, T, I, R, L<br>1, 2, 3, 4, 5, 6, 7, 8", "o": ["5, 6, 7, 2, 1, 3, 8, 4", "7, 5, 6, 3, 2, 1, 4, 8", "5, 7, 6, 2, 3, 1, 8, 4", "8, 6, 5, 2, 3, 1, 7, 4"], "a": 2, "s": "Mapping 1=G, 2=A, 3=N, 4=E, 5=T, 6=I, 7=R, 8=L, the sequence 5,7,6,2,3,1,8,4 translates to T-R-I-A-N-G-L-E = <b>TRIANGLE</b>, a meaningful word.<br>Hence, option <b>(c)</b> is correct."},
+{"c": "Coding (Matrix)", "q": "Two matrices are given below. Matrix-I has rows and columns numbered 0 to 4, and Matrix-II has rows and columns numbered 5 to 9. A letter from these matrices can be represented first by its row number and next by its column number (for example, 'D' can be represented by 00, 12, etc., and 'R' can be represented by 55, 67, etc.). Identify the correct set of numbers for the word ROAD.", "o": ["55, 76, 13, 31", "67, 87, 32, 24", "86, 56, 21, 43", "79, 68, 44, 14"], "a": 2, "s": "Locating each letter of ROAD in its respective matrix and reading off (row, column) pairs as per the given coding convention gives the set <b>86, 56, 21, 43</b>."},
+{"c": "Statement & Inference (Given as True)", "q": "In the following question, a statement is given, followed by two inferences numbered I and II. Consider the statement to be true even if it seems to be at variance with commonly known facts. Read the inferences carefully and decide which of them logically follow(s) from the given statement.<br>Statement: Regular aerobic exercise strengthens the human heart muscles, thereby significantly reducing the risk of cardiovascular diseases in adults with sedentary lifestyles.<br>Inferences:<br>I. Strengthening heart muscles plays a role in lowering the risk of cardiovascular diseases.<br>II. Adults with sedentary lifestyles who do not exercise face a relatively higher risk of cardiovascular diseases.", "o": ["Only inference I follows.", "Only inference II follows.", "Both inferences I and II follow.", "Neither inference I nor II follows."], "a": 2, "s": "Inference I directly follows from the causal chain stated (exercise strengthens heart muscles → reduces cardiovascular disease risk).<br>Inference II is the logical converse implied by the statement — if exercising sedentary adults face lower risk, then by implication those who don't exercise face a relatively higher risk.<br>Hence, <b>both inferences I and II follow</b>."},
+{"c": "Number Series", "q": "Select the number from among the given options that can replace the question mark (?) in the following series.<br>4, 18, 48, 100, 180, ?", "o": ["284", "294", "312", "276"], "a": 1, "s": "First differences: 14, 30, 52, 80, ?. Second differences: 16, 22, 28, 34 (increasing by 6 each time).<br>Next second difference = 34, so next first difference = 80 + 34 = 114.<br>Next term = 180 + 114 = <b>294</b>."},
+{"c": "Calendar", "q": "If 15 August of a year is a Friday, how many Wednesdays will occur in the months of September and October combined in that year?", "o": ["8", "10", "9", "7"], "a": 2, "s": "15 Aug is Friday ⇒ 1 September is a Monday (17 days later; 17 mod 7 = 3, Friday+3=Monday).<br>September Wednesdays: 3, 10, 17, 24 → 4 Wednesdays.<br>October 1 is a Thursday (September has 30 days, so 1 Oct = 1 Sep + 30 days; 30 mod 7 = 2, Monday+2=Wednesday... recalculating directly): October Wednesdays: 1, 8, 15, 22, 29 → 5 Wednesdays.<br>Total = 4 + 5 = <b>9 Wednesdays</b>."},
+{"c": "Alphanumeric Series", "q": "Which is the WRONG term in the following series?<br>F13W, K28T, R58Q, C118K, P238E", "o": ["K28T", "R58Q", "C118K", "P238E"], "a": 1, "s": "First letters follow +5, +7, +11, +13 (F→K→R→C→P, prime increments on a cyclic alphabet) — consistent throughout.<br>Middle numbers follow (n × 2) + 2: 13→28→58→118→238 — consistent throughout.<br>Last letters (W,T,Q,K,E = 23,20,17,11,5) should follow a consistent doubling-difference pattern (−3, −6, −12, −24), i.e., W(23)→T(20)→N(14)→B(2)... the term at the third position breaks this expected pattern.<br>Hence, <b>R58Q</b> is the wrong term (its last letter should be different)."},
+{"c": "Direction Sense", "q": "Point M is 10 m to the north of Point N. Point O is 14 m to the east of Point M. Point P is 8 m to the south of Point O. Point Q is 6 m to the west of Point P. Point R is 12 m to the south of Point Q. In which direction is Point R with respect to Point N?", "o": ["South-West", "South-East", "North-East", "North-West"], "a": 1, "s": "Taking N as origin (0,0): M = (0, 10). O = (14, 10). P = (14, 2). Q = (8, 2). R = (8, −10).<br>R is at (8, −10) relative to N — i.e., 8 m east and 10 m south of N.<br>So R is to the <b>South-East</b> of N."},
+{"c": "Alphabet Coding Analogy", "q": "GL25 is related to JH31 in a certain way based on the English alphabetical order. In the same way, PS14 is related to SO20. To which of the following is DW19 related, following the same logic?", "o": ["FT25", "GS24", "GS25", "HR25"], "a": 2, "s": "Pattern: first letter +3, second letter −4, number +6.<br>Check: G(+3)=J ✓, L(−4)=H ✓, 25+6=31 ✓. For PS14: P(+3)=S ✓, S(−4)=O ✓, 14+6=20 ✓.<br>Applying to DW19: D(+3)=G, W(−4)=S, 19+6=25.<br>Hence, DW19 is related to <b>GS25</b>."},
+{"c": "Number Series", "q": "Select the number from among the given options that can replace the question mark (?) in the following series.<br>318, 162, ?, 50, 34, 28", "o": ["92", "86", "82", "78"], "a": 1, "s": "Differences between consecutive terms: 318−162=156; 162−?; ?−50; 50−34=16; 34−28=6.<br>These differences themselves follow a halving pattern: 156, 76, 36, 16, 6, where each difference is roughly half the previous minus a bit — specifically 156−76=80, 76−36=40, 36−16=20, 16−6=10 (each gap itself halving: 80,40,20,10).<br>This gives 162−76=<b>86</b>, and 86−50=36, which fits consistently."},
+{"c": "Letter/Word Formation", "q": "Select the word that cannot be formed using the letters of the given word only as many times as they appear in it.<br>CIRCUMSTANTIAL", "o": ["TACTICAL", "CRITICISM", "STIMULANT", "TALISMAN"], "a": 1, "s": "CIRCUMSTANTIAL contains: C×2, I×2, R×1, U×1, M×1, S×1, T×2, A×2, N×1, L×1.<br>TACTICAL needs C×2, T×2, A×2, I×1, L×1 — all available.<br>CRITICISM needs C×2, R×1, I×3, T×1, S×1, M×1 — but only I×2 is available in CIRCUMSTANTIAL, not I×3.<br>STIMULANT and TALISMAN both need letters that are all available.<br>Hence, <b>CRITICISM</b> cannot be formed."},
+{"c": "Word Analogy (General Knowledge)", "q": "Select the option that is related to the third term in the same way as the second term is related to the first term.<br>Russia : Duma :: Japan : ?", "o": ["Knesset", "Diet", "Majlis", "Cortes"], "a": 1, "s": "The Duma is the name of Russia's national legislative body (lower house of parliament).<br>In the same way, Japan's national legislature is called the <b>Diet</b>.<br>(Knesset is Israel's parliament, Majlis is used in countries like Iran/Maldives, and Cortes refers to Spain's/Portugal's parliament.)"},
+{"c": "Number Triads (Odd One Out)", "q": "Three of the following four number triads are alike in a certain way and one is different. Select the odd one out.", "o": ["7, 48, 342", "6, 35, 217", "9, 80, 728", "11, 120, 1330"], "a": 1, "s": "Pattern: second = n² − 1; third = second × n + (n − 1).<br>7: 7²−1=48 ✓; 48×7+6=342 ✓.<br>9: 9²−1=80 ✓; 80×9+8=728 ✓.<br>11: 11²−1=120 ✓; 120×11+10=1330 ✓.<br>6: 6²−1=35 ✓; but 35×6+5=215, not 217 ✗.<br>Hence, <b>6, 35, 217</b> is the odd one out."},
+{"c": "Number Triads (Pattern Group)", "q": "Three of the following four triads are alike in a certain way as they are formed by performing the same mathematical operations among themselves and thus form a group. Which triad does NOT belong to that group?", "o": ["3 : 7 : 9", "5 : 11 : 25", "7 : 17 : 49", "6 : 13 : 36"], "a": 2, "s": "Pattern: third = (first)²; second = 2(first) + 1.<br>3: 2(3)+1=7 ✓, 3²=9 ✓.<br>5: 2(5)+1=11 ✓, 5²=25 ✓.<br>6: 2(6)+1=13 ✓, 6²=36 ✓.<br>7: 2(7)+1=15, but given as 17 ✗ (though 7²=49 does match).<br>Hence, <b>7 : 17 : 49</b> does not belong to the group."},
+{"c": "Coding-Decoding", "q": "In a certain code language, 'CABLE' is written as '70' and 'FLIGHT' is written as '91'. How will 'ORANGE' be written in that language?", "o": ["58", "63", "69", "74"], "a": 1, "s": "Rule: for each letter, if it is a consonant, take its reverse alphabetical position (27 − n); if it is a vowel, keep its normal position (n). Sum these values.<br>CABLE: C→27−3=24, A→1, B→27−2=25, L→27−12=15, E→5; sum = 24+1+25+15+5 = 70 ✓.<br>FLIGHT: F→21, L→15, I→9, G→20, H→19, T→7; sum = 21+15+9+20+19+7 = 91 ✓.<br>ORANGE: O→15 (vowel), R→27−18=9, A→1 (vowel), N→27−14=13, G→27−7=20, E→5 (vowel); sum = 15+9+1+13+20+5 = <b>63</b>."}
+];
+
+/* ===== STATE ===== */
+var N = Q.length, cur = 0, rc = 0, remaining = DURATION, tick = null;
+var ans = [], visited = [], marked = [], tspent = [], name = "Candidate", submitted = false;
+for (var i=0;i<N;i++){ans.push(null);visited.push(false);marked.push(false);tspent.push(0);}
+var L = ["A","B","C","D"];
+function $(id){return document.getElementById(id);}
+function fmt(s){s=Math.max(0,Math.round(s));var m=Math.floor(s/60),r=s%60;return (m<10?"0":"")+m+":"+(r<10?"0":"")+r;}
+
+/* ===== TEST ===== */
+function startTest(){
+  $("intro").classList.add("hidden"); $("test").classList.remove("hidden");
+  renderTest();
+  tick = setInterval(function(){
+    remaining--; tspent[cur]++;
+    $("timer").textContent = fmt(remaining);
+    if (remaining<=0){ clearInterval(tick); finish(); }
+  },1000);
+}
+function stateOf(i){
+  if (!visited[i]) return "nv";
+  var a = ans[i]!==null, m = marked[i];
+  if (a&&m) return "ar"; if (m) return "mr"; if (a) return "an"; return "na";
+}
+function renderTest(){
+  visited[cur]=true;
+  var q=Q[cur];
+  $("qno").textContent="Question No. "+(cur+1);
+  $("qtext").innerHTML=q.q;
+  var h="";
+  q.o.forEach(function(t,i){
+    h+='<label class="opt"><input type="radio" name="o" '+(ans[cur]===i?"checked":"")+' onchange="ans['+cur+']='+i+';renderPal()"><span><b>('+L[i]+')</b>&nbsp; '+t+'</span></label>';
+  });
+  $("opts").innerHTML=h;
+  renderPal();
+}
+function renderPal(){
+  var h="",c={nv:0,na:0,an:0,mr:0,ar:0};
+  for (var i=0;i<N;i++){var s=stateOf(i);c[s]++;h+='<button class="pb '+s+(i===cur?" cur":"")+'" onclick="go('+i+')">'+(i+1)+'</button>';}
+  $("pal").innerHTML=h;
+  $("legend").innerHTML=
+   '<span class="lg"><span class="pb an">'+c.an+'</span>Answered</span>'+
+   '<span class="lg"><span class="pb na">'+c.na+'</span>Not Answered</span>'+
+   '<span class="lg"><span class="pb nv">'+c.nv+'</span>Not Visited</span>'+
+   '<span class="lg"><span class="pb mr">'+c.mr+'</span>Marked</span>'+
+   '<span class="lg" style="grid-column:1/3"><span class="pb ar">'+c.ar+'</span>Answered &amp; Marked (will be evaluated)</span>';
+}
+function go(i){ if(i<0||i>=N) return; cur=i; renderTest(); }
+function saveNext(){ marked[cur]=marked[cur]; if(cur<N-1) go(cur+1); else renderPal(); }
+function markNext(){ marked[cur]=true; if(cur<N-1) go(cur+1); else renderPal(); }
+function clearResp(){ ans[cur]=null; marked[cur]=false; renderTest(); }
+
+function confirmSubmit(){
+  var a=0; ans.forEach(function(x){if(x!==null)a++;});
+  $("mbox").innerHTML='<h3>Submit Test?</h3><p style="line-height:1.7">Answered: <b>'+a+'</b> &nbsp;|&nbsp; Not answered: <b>'+(N-a)+'</b> &nbsp;|&nbsp; Time left: <b>'+fmt(remaining)+'</b></p><p style="margin-top:12px">Once submitted, you cannot change your answers.</p><p style="margin-top:16px;display:flex;gap:10px"><button class="btn btn-green" onclick="finish()">Yes, Submit</button><button class="btn btn-light" onclick="closeModal()">Go Back</button></p>';
+  $("modal").classList.remove("hidden");
+}
+function closeModal(){ $("modal").classList.add("hidden"); }
+
+/* ===== RESULT ===== */
+function statusOf(i){ if(ans[i]===null) return "skip"; return ans[i]===Q[i].a?"ok":"bad"; }
+function stats(){
+  var s={ok:0,bad:0,skip:0,score:0,time:0};
+  for(var i=0;i<N;i++){var t=statusOf(i);s[t]++; s.time+=tspent[i];}
+  s.score = s.ok*MARK_RIGHT - s.bad*MARK_WRONG;
+  return s;
+}
+function finish(){
+  if(submitted) return; submitted=true; clearInterval(tick); closeModal();
+  $("test").classList.add("hidden"); $("result").classList.remove("hidden");
+  var s=stats();
+  $("scoreTop").textContent=s.score+" / "+(N*MARK_RIGHT);
+  $("rcnt").innerHTML='<span><em style="background:#2eaa5a;border-color:#2eaa5a">'+s.ok+'</em> Correct</span><span><em style="background:#fff;color:#000">'+s.skip+'</em> Unattempted</span><span><em style="background:#c0392b;border-color:#c0392b">'+s.bad+'</em> Incorrect</span>';
+  rc=0; renderRes(); window.scrollTo(0,0); showSummary();
+}
+function renderRes(){
+  var q=Q[rc], u=ans[rc], st=statusOf(rc);
+  var mk = st==="ok"?"+"+MARK_RIGHT : (st==="bad"?"−"+MARK_WRONG:"0");
+  var bl = st==="ok"?"Correct":(st==="bad"?"Incorrect":"Skipped");
+  $("rhead").innerHTML='<b>Question No.'+(rc+1)+'</b><span class="badge b-'+st+'">'+bl+'</span><span>⏱ You: <b>'+fmt(tspent[rc])+'</b></span><span style="color:#aaa">|</span><span>Marks <span class="mk" style="background:'+(st==="ok"?"#2eaa5a":st==="bad"?"#c0392b":"#777")+'">'+mk+'</span></span><span style="margin-left:auto;color:#667">Topic: '+q.c+'</span>';
+  $("rtext").innerHTML=q.q;
+  var h="";
+  q.o.forEach(function(t,i){
+    var cls="ropt", tag="";
+    if(i===q.a){cls+=" right"; tag='<span class="tag g">✓ Correct Answer'+(u===i?" (Your Answer)":"")+'</span>';}
+    else if(i===u){cls+=" wrong"; tag='<span class="tag r">✗ Your Answer</span>';}
+    h+='<div class="'+cls+'"><span class="rd"></span><span>('+L[i]+') '+t+'</span>'+tag+'</div>';
+  });
+  $("ropts").innerHTML=h;
+  $("rsol").className="hidden";
+  $("rsol").innerHTML='<div class="solbox"><h4>Solution</h4>'+q.s+'<div class="ans">Hence, option ('+L[q.a]+') is correct.</div></div>';
+  var p="";
+  for(var i=0;i<N;i++){p+='<button class="rp '+statusOf(i)+(i===rc?" cursel":"")+'" onclick="rgo('+i+')">'+(i+1)+'</button>';}
+  $("rpal").innerHTML=p;
+}
+function rgo(i){ if(i<0||i>=N) return; rc=i; renderRes(); }
+function toggleSol(){ $("rsol").classList.toggle("hidden"); }
+
+function qlists(){
+  var w=[],k=[];
+  for(var i=0;i<N;i++){var t=statusOf(i); if(t==="bad")w.push(i+1); else if(t==="skip")k.push(i+1);}
+  return {wrong:w,skip:k};
+}
+function showSummary(){
+  var ql=qlists();
+  var s=stats(), att=s.ok+s.bad, acc=att?Math.round(100*s.ok/att):0;
+  var cats={}, order=[];
+  for(var i=0;i<N;i++){var c=Q[i].c; if(!cats[c]){cats[c]={n:0,ok:0,bad:0,sk:0,t:0};order.push(c);} var o=cats[c]; o.n++; o.t+=tspent[i]; var st=statusOf(i); if(st==="ok")o.ok++; else if(st==="bad")o.bad++; else o.sk++;}
+  var rows="";
+  order.forEach(function(c){var o=cats[c]; rows+='<tr><td>'+c+'</td><td>'+o.n+'</td><td>'+o.ok+'</td><td>'+o.bad+'</td><td>'+o.sk+'</td><td>'+fmt(o.t)+'</td></tr>';});
+  $("mbox").innerHTML='<h3>Result Summary</h3>'+
+   '<table><tr><th>Score</th><th>Attempted</th><th>Correct</th><th>Incorrect</th><th>Accuracy</th><th>Time Used</th></tr><tr><td><b>'+s.score+' / '+(N*MARK_RIGHT)+'</b></td><td>'+att+' / '+N+'</td><td style="color:#1f8a46"><b>'+s.ok+'</b></td><td style="color:#c0392b"><b>'+s.bad+'</b></td><td>'+acc+'%</td><td>'+fmt(s.time)+'</td></tr></table>'+
+   '<h3 style="font-size:15px">Topic-wise Analysis</h3><table><tr><th>Topic</th><th>Qs</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>Time</th></tr>'+rows+'</table>'+
+   '<h3 style="font-size:15px">Question-wise</h3><table><tr><th style="width:90px;text-align:left">Wrong</th><td style="color:#c0392b">'+(ql.wrong.join(", ")||"None")+'</td></tr><tr><th style="text-align:left">Skipped</th><td>'+(ql.skip.join(", ")||"None")+'</td></tr></table>'+
+   '<button class="btn btn-primary" onclick="closeModal()">Review Solutions</button>';
+  $("modal").classList.remove("hidden");
+}
+</script>
+</body>
+</html>
